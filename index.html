@@ -91,6 +91,90 @@
     }
 
     /* ==========================================================================
+       STAGE 0: TAP-TO-OPEN GIFT INTRO (INSTANT AUDIO UNLOCK ON FIRST TAP)
+       ========================================================================== */
+    #stageStart {
+      z-index: 30;
+      background: radial-gradient(circle at center, rgba(30, 11, 46, 0.72) 0%, rgba(6, 3, 15, 0.88) 100%);
+      backdrop-filter: blur(4px);
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .start-gift-card {
+      width: min(88vw, 360px);
+      background: rgba(16, 7, 29, 0.94);
+      border: 2px solid rgba(255, 77, 166, 0.55);
+      border-radius: 28px;
+      padding: 34px 24px 30px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      box-shadow:
+        0 22px 60px rgba(0, 0, 0, 0.85),
+        0 0 42px rgba(255, 42, 133, 0.38);
+      animation: popIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .start-recipient {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #ff85c0;
+      background: rgba(255, 42, 133, 0.14);
+      border: 1px solid rgba(255, 77, 166, 0.38);
+      padding: 5px 14px;
+      border-radius: 999px;
+    }
+
+    .start-gift-emoji {
+      font-size: 4rem;
+      line-height: 1;
+      filter: drop-shadow(0 0 20px rgba(255, 77, 166, 0.75));
+      animation: floatGift 2.2s ease-in-out infinite;
+    }
+
+    @keyframes floatGift {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-7px) scale(1.06); }
+    }
+
+    .start-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.9rem, 6vw, 2.35rem);
+      color: #ffffff;
+      text-shadow: 0 0 18px rgba(255, 77, 166, 0.8);
+      line-height: 1.15;
+    }
+
+    .start-subtitle {
+      font-size: 0.88rem;
+      color: #ffd6ec;
+      line-height: 1.45;
+      max-width: 280px;
+    }
+
+    .start-open-btn {
+      margin-top: 6px;
+      padding: 13px 28px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #ff2a85, #9d2ae8);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      touch-action: manipulation;
+      box-shadow: 0 8px 26px rgba(255, 42, 133, 0.6);
+      animation: pulseHint 1.5s ease-in-out infinite;
+    }
+
+    /* ==========================================================================
        STAGE 2: CUTE BEAR WITH BIRTHDAY CAKE (FROM TIKTOK VIDEO)
        ========================================================================== */
     .bear-stage-box {
@@ -525,6 +609,19 @@
   <canvas id="starCanvas"></canvas>
   <canvas id="matrixCanvas"></canvas>
   <canvas id="particleCanvas"></canvas>
+
+  <!-- ========================================================================
+       STAGE 0: TAP-TO-OPEN GIFT INTRO (STARTS MUSIC & COUNTDOWN TOGETHER)
+       ======================================================================== -->
+  <div id="stageStart" class="stage-layer active" role="button" tabindex="0" aria-label="Open Avegail's Birthday Surprise">
+    <div class="start-gift-card">
+      <div class="start-recipient">For Avegail Polinar Allen ✨</div>
+      <div class="start-gift-emoji">🎁</div>
+      <h1 class="start-title">Birthday Surprise</h1>
+      <p class="start-subtitle">🔊 Turn up your volume and tap below to unwrap your surprise with music</p>
+      <button id="startGiftBtn" class="start-open-btn" type="button">💖 Tap to Open Gift 🎵</button>
+    </div>
+  </div>
 
   <!-- ========================================================================
        STAGE 2: CUTE BEAR HOLDING CAKE WITH ARCHED CANDLE TEXT
@@ -1254,7 +1351,10 @@
       }
     }
 
+    let surpriseStarted = false;
+
     function ensureAudioRunning() {
+      if (!surpriseStarted) return;
       try {
         if (!audioCtx) {
           const Ctx = window.AudioContext || window.webkitAudioContext;
@@ -1275,18 +1375,43 @@
       } catch (_) {}
     }
 
-    // Unlock and auto-play immediately on load + on any touch/pointer/scroll gesture on mobile
+    // Keep audio unlocked on any subsequent gesture or tab return once started
     ['pointerdown', 'touchstart', 'touchend', 'click', 'keydown'].forEach(evt => {
       window.addEventListener(evt, () => ensureAudioRunning(), { passive: true });
     });
-    window.addEventListener('load', () => ensureAudioRunning());
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden) ensureAudioRunning();
     });
 
     /* ========================================================================
-       INITIALIZE ON PAGE LOAD
+       STAGE 0 INTRO HANDLER + INITIALIZE ON PAGE LOAD
        ======================================================================== */
+    const stageStart = document.getElementById('stageStart');
+
+    function beginSurpriseNow() {
+      if (surpriseStarted) return;
+      surpriseStarted = true;
+
+      stageStart.classList.remove('active');
+      stageStart.style.pointerEvents = 'none';
+
+      // Start music synchronously inside user tap/click so it plays immediately with "3"
+      ensureAudioRunning();
+      runFullSurpriseSequence();
+    }
+
+    stageStart.addEventListener('click', (e) => {
+      e.stopPropagation();
+      beginSurpriseNow();
+    });
+
+    stageStart.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        beginSurpriseNow();
+      }
+    });
+
     window.addEventListener('resize', () => {
       initStars();
       initMatrix();
@@ -1297,15 +1422,12 @@
       initStars();
       initMatrix();
       initParticleCanvas();
+      starCanvas.classList.add('visible');
+      matrixCanvas.classList.add('dimmed');
 
       requestAnimationFrame(animateStars);
       requestAnimationFrame(animateMatrix);
       requestAnimationFrame(animateParticles);
-
-      // Start music automatically right away!
-      ensureAudioRunning();
-
-      runFullSurpriseSequence();
     });
   </script>
 </body>
