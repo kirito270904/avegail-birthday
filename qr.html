@@ -144,10 +144,10 @@
   </div>
 
   <script>
-    // Always encode the permanent GitHub Pages URL (or current directory if already on GitHub Pages)
-    const PERMANENT_URL = "https://kirito270904.github.io/avegail-birthday/";
+    // Always encode the permanent GitHub Pages URL (with cache-buster version so phones get the latest update immediately)
+    const PERMANENT_URL = "https://kirito270904.github.io/avegail-birthday/?v=2";
     const surpriseUrl = window.location.hostname.includes('github.io')
-      ? new URL('./', window.location.href).href
+      ? new URL('./?v=2', window.location.href).href
       : PERMANENT_URL;
 
     document.getElementById('previewLink').href = surpriseUrl;

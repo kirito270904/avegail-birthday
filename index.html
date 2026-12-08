@@ -1261,7 +1261,14 @@
           audioCtx = new Ctx();
           audioCtx.onstatechange = () => startMelodyIfRunning();
         }
-        if (audioCtx.state === 'suspended' || audioCtx.state === 'interrupted') {
+        if (audioCtx.state !== 'running') {
+          try {
+            const silentBuf = audioCtx.createBuffer(1, 1, 22050);
+            const src = audioCtx.createBufferSource();
+            src.buffer = silentBuf;
+            src.connect(audioCtx.destination);
+            src.start(0);
+          } catch (_) {}
           audioCtx.resume().then(() => startMelodyIfRunning()).catch(() => {});
         }
         startMelodyIfRunning();
@@ -1272,6 +1279,7 @@
     ['pointerdown', 'touchstart', 'touchend', 'click', 'keydown'].forEach(evt => {
       window.addEventListener(evt, () => ensureAudioRunning(), { passive: true });
     });
+    window.addEventListener('load', () => ensureAudioRunning());
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden) ensureAudioRunning();
     });
