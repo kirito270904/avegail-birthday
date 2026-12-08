@@ -69,42 +69,6 @@
     #particleCanvas { z-index: 3; }
 
     /* ==========================================================================
-       TOP FLOATING MUSIC BUTTON (AUTO-ON BY DEFAULT)
-       ========================================================================== */
-    .top-bar {
-      position: fixed;
-      top: 14px;
-      right: 16px;
-      z-index: 100;
-      display: flex;
-      gap: 10px;
-      align-items: center;
-    }
-
-    .icon-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 16px;
-      border-radius: 999px;
-      background: rgba(18, 8, 32, 0.78);
-      border: 1px solid rgba(255, 105, 180, 0.45);
-      color: #fff;
-      font-family: inherit;
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-      backdrop-filter: blur(8px);
-      box-shadow: 0 0 14px rgba(255, 77, 166, 0.25);
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-
-    .icon-pill.playing {
-      background: linear-gradient(135deg, rgba(255, 26, 117, 0.55), rgba(140, 40, 220, 0.55));
-      border-color: #ff85c0;
-    }
-
-    /* ==========================================================================
        STAGE MANAGEMENT
        ========================================================================== */
     .stage-layer {
@@ -561,15 +525,6 @@
   <canvas id="starCanvas"></canvas>
   <canvas id="matrixCanvas"></canvas>
   <canvas id="particleCanvas"></canvas>
-
-  <!-- ========================================================================
-       TOP BAR: MUSIC BUTTON (AUTO-ON BY DEFAULT)
-       ======================================================================== -->
-  <div class="top-bar">
-    <button id="musicBtn" class="icon-pill playing" type="button">
-      <span id="musicLabel">🎵 Music: On</span>
-    </button>
-  </div>
 
   <!-- ========================================================================
        STAGE 2: CUTE BEAR HOLDING CAKE WITH ARCHED CANDLE TEXT
@@ -1235,12 +1190,9 @@
     });
 
     /* ========================================================================
-       AUTO-ON ROMANTIC MUSIC BOX SYNTHESIZER (Always ON by default!)
+       ALWAYS-ON ROMANTIC MUSIC BOX SYNTHESIZER
        ======================================================================== */
-    const musicBtn = document.getElementById('musicBtn');
-    const musicLabel = document.getElementById('musicLabel');
     let audioCtx = null;
-    let isMusicPlaying = true; // Auto ON by default!
     let melodyTimer = null;
     let loopStarted = false;
 
@@ -1284,52 +1236,44 @@
 
     let noteIdx = 0;
     function loopMelody() {
-      if (!isMusicPlaying) return;
+      if (!audioCtx || audioCtx.state !== 'running') {
+        loopStarted = false;
+        return;
+      }
       const [n, d] = MELODY[noteIdx];
       playNote(NOTES[n], d);
       noteIdx = (noteIdx + 1) % MELODY.length;
       melodyTimer = setTimeout(loopMelody, d * 1000);
     }
 
+    function startMelodyIfRunning() {
+      if (audioCtx && audioCtx.state === 'running' && !loopStarted) {
+        loopStarted = true;
+        clearTimeout(melodyTimer);
+        loopMelody();
+      }
+    }
+
     function ensureAudioRunning() {
-      if (!isMusicPlaying) return;
       try {
         if (!audioCtx) {
-          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new Ctx();
+          audioCtx.onstatechange = () => startMelodyIfRunning();
         }
-        if (audioCtx.state === 'suspended') {
-          audioCtx.resume();
+        if (audioCtx.state === 'suspended' || audioCtx.state === 'interrupted') {
+          audioCtx.resume().then(() => startMelodyIfRunning()).catch(() => {});
         }
-        if (!loopStarted) {
-          loopStarted = true;
-          loopMelody();
-        }
+        startMelodyIfRunning();
       } catch (_) {}
     }
 
     // Unlock and auto-play immediately on load + on any touch/pointer/scroll gesture on mobile
-    ['pointerdown', 'touchstart', 'click', 'keydown'].forEach(evt => {
+    ['pointerdown', 'touchstart', 'touchend', 'click', 'keydown'].forEach(evt => {
       window.addEventListener(evt, () => ensureAudioRunning(), { passive: true });
     });
-
-    function toggleMusic() {
-      isMusicPlaying = !isMusicPlaying;
-      if (isMusicPlaying) {
-        musicBtn.classList.add('playing');
-        musicLabel.textContent = '🎵 Music: On';
-        loopStarted = false;
-        ensureAudioRunning();
-      } else {
-        musicBtn.classList.remove('playing');
-        musicLabel.textContent = '🎵 Music: Off';
-        loopStarted = false;
-        clearTimeout(melodyTimer);
-      }
-    }
-
-    musicBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      toggleMusic();
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) ensureAudioRunning();
     });
 
     /* ========================================================================
