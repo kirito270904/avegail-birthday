@@ -710,7 +710,8 @@
 
     .heart-center-caption {
       position: absolute;
-      bottom: -22px;
+      bottom: -40px;
+      z-index: 50;
       text-align: center;
       width: 100%;
       pointer-events: auto;
@@ -879,7 +880,7 @@
   <!-- ========================================================================
        STAGE 0: TAP-TO-OPEN GIFT INTRO
        ======================================================================== -->
-  <div id="stageStart" class="stage-layer active" role="button" tabindex="0" aria-label="Open Avegail's Birthday Surprise">
+  <div id="stageStart" class="stage-layer active">
     <div class="start-card">
       <div class="start-recipient">For Avegail Polinar Allen ✨</div>
       <div id="giftBox" class="gift" aria-hidden="true">
@@ -1664,7 +1665,7 @@ Here's to you — today and always! 🎂✨`;
       heartCollageBox.querySelectorAll('.heart-tile').forEach(el => el.remove());
 
       const radiusX = Math.min(window.innerWidth * 0.36, 225);
-      const radiusY = Math.min(window.innerHeight * 0.30, 185);
+      const radiusY = Math.min(window.innerHeight * 0.27, 165);
 
       HEART_COORDS.forEach((pt, idx) => {
         const item = HER_MEMORIES[idx % HER_MEMORIES.length];
@@ -1673,7 +1674,7 @@ Here's to you — today and always! 🎂✨`;
         tile.style.zIndex = String(10 + idx);
 
         const tx = Math.round(pt.x * radiusX);
-        const ty = Math.round(pt.y * radiusY - 18);
+        const ty = Math.round(pt.y * radiusY - 40);
         tile.style.setProperty('--tx', `${tx}px`);
         tile.style.setProperty('--ty', `${ty}px`);
 
@@ -1918,13 +1919,6 @@ Here's to you — today and always! 🎂✨`;
     stageStart.addEventListener('click', (e) => {
       e.stopPropagation();
       beginSurpriseNow();
-    });
-
-    stageStart.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        beginSurpriseNow();
-      }
     });
 
     window.addEventListener('resize', () => {
