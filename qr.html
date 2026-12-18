@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#eaf3ff" />
+  <meta name="theme-color" content="#040b1c" />
   <title>Gift QR Code for Avegail 🎁</title>
   <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Outfit:wght@500;700&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -11,11 +11,8 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       min-height: 100vh;
-      background:
-        radial-gradient(circle at 20% 20%, rgba(124, 192, 255, 0.35) 0%, transparent 40%),
-        radial-gradient(circle at 80% 85%, rgba(147, 197, 253, 0.45) 0%, transparent 42%),
-        linear-gradient(165deg, #ffffff 0%, #eef5ff 45%, #d9e8ff 100%);
-      color: #0f2350;
+      background: radial-gradient(circle at center, #0b1d47 0%, #040b1c 75%, #020612 100%);
+      color: #ffffff;
       font-family: 'Outfit', sans-serif;
       display: flex;
       flex-direction: column;
@@ -28,10 +25,10 @@
       position: relative;
       width: 340px;
       height: 360px;
-      background: linear-gradient(160deg, #ffffff 0%, #eaf3ff 100%);
+      background: #07122b;
       border-radius: 26px;
-      border: 2px solid rgba(59, 130, 246, 0.35);
-      box-shadow: 0 22px 55px rgba(30, 58, 138, 0.2), 0 0 40px rgba(96, 165, 250, 0.3);
+      border: 2px solid rgba(96, 165, 250, 0.5);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(59, 130, 246, 0.35);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -39,15 +36,18 @@
       overflow: hidden;
       padding: 24px;
     }
+    /* Diagonal Blue & White Ribbons matching the original card layout */
     .ribbon-top-left {
       position: absolute;
       top: 24px;
       left: -48px;
       width: 190px;
       height: 28px;
-      background: linear-gradient(90deg, #1d4ed8, #3b82f6);
+      background: linear-gradient(90deg, #1d4ed8, #60a5fa);
+      border-top: 2px solid rgba(255, 255, 255, 0.75);
+      border-bottom: 2px solid rgba(255, 255, 255, 0.75);
       transform: rotate(-38deg);
-      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.4);
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.55);
     }
     .ribbon-bottom-right {
       position: absolute;
@@ -55,23 +55,24 @@
       right: -52px;
       width: 180px;
       height: 22px;
-      background: linear-gradient(90deg, #3b82f6, #60a5fa);
+      background: linear-gradient(90deg, #2563eb, #93c5fd);
+      border-top: 2px solid rgba(255, 255, 255, 0.75);
+      border-bottom: 2px solid rgba(255, 255, 255, 0.75);
       transform: rotate(-38deg);
-      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.35);
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.5);
     }
     .bow-knot {
       position: absolute;
       top: 18px;
       left: 22px;
-      font-size: 2.2rem;
-      filter: drop-shadow(0 4px 10px rgba(37, 99, 235, 0.5));
+      font-size: 2.3rem;
+      filter: drop-shadow(0 4px 12px rgba(96, 165, 250, 0.75));
     }
     .qr-wrapper {
       background: #ffffff;
       padding: 16px;
       border-radius: 20px;
-      border: 1.5px solid #cfe3ff;
-      box-shadow: 0 0 30px rgba(59, 130, 246, 0.45);
+      box-shadow: 0 0 30px rgba(96, 165, 250, 0.65);
       z-index: 2;
     }
     .gift-text {
@@ -80,23 +81,23 @@
       left: 24px;
       font-family: 'Dancing Script', cursive;
       font-size: 2.1rem;
-      color: #1d4ed8;
-      text-shadow: 0 0 10px rgba(255, 255, 255, 0.9);
+      color: #ffffff;
+      text-shadow: 0 0 14px rgba(96, 165, 250, 0.9);
     }
     .instructions {
       text-align: center;
       max-width: 440px;
       font-size: 0.92rem;
-      color: #1e3a6e;
+      color: #dbeafe;
       line-height: 1.55;
     }
     .permanent-badge {
       display: inline-block;
       padding: 5px 14px;
       border-radius: 999px;
-      background: rgba(59, 130, 246, 0.1);
-      border: 1px solid rgba(59, 130, 246, 0.4);
-      color: #1d4ed8;
+      background: rgba(59, 130, 246, 0.18);
+      border: 1px solid rgba(147, 197, 253, 0.5);
+      color: #bfdbfe;
       font-size: 0.78rem;
       font-weight: 700;
       letter-spacing: 1px;
@@ -111,21 +112,21 @@
     .btn {
       padding: 11px 22px;
       border-radius: 999px;
-      border: none;
+      border: 1px solid rgba(255, 255, 255, 0.45);
       background: linear-gradient(135deg, #3b82f6, #1d4ed8);
-      color: #fff;
+      color: #ffffff;
       font-family: inherit;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4);
+      box-shadow: 0 6px 20px rgba(59, 130, 246, 0.5);
       text-decoration: none;
       font-size: 0.9rem;
     }
     .btn.ghost {
-      background: #ffffff;
-      color: #1d4ed8;
-      border: 1.5px solid rgba(59, 130, 246, 0.5);
-      box-shadow: 0 6px 16px rgba(30, 58, 138, 0.12);
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border: 1.5px solid rgba(147, 197, 253, 0.55);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
     }
   </style>
 </head>
@@ -155,9 +156,9 @@
 
   <script>
     // Always encode the permanent GitHub Pages URL (with cache-buster version so phones get the latest update immediately)
-    const PERMANENT_URL = "https://kirito270904.github.io/avegail-birthday/?v=5";
+    const PERMANENT_URL = "https://kirito270904.github.io/avegail-birthday/?v=6";
     const surpriseUrl = window.location.hostname.includes('github.io')
-      ? new URL('./?v=5', window.location.href).href
+      ? new URL('./?v=6', window.location.href).href
       : PERMANENT_URL;
 
     document.getElementById('previewLink').href = surpriseUrl;

@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#eaf3ff" />
+  <meta name="theme-color" content="#040b1c" />
   <title>Happy Birthday, Avegail Polinar Allen! 💙</title>
 
-  <!-- Preload all 8 photos so there is zero loading lag -->
+  <!-- Preload all 8 optimized photos immediately so there is zero loading lag -->
   <link rel="preload" as="image" href="photos/pic1.jpg" />
   <link rel="preload" as="image" href="photos/pic2.jpg" />
   <link rel="preload" as="image" href="photos/pic3.jpg" />
@@ -23,18 +23,18 @@
 
   <style>
     /* ==========================================================================
-       WHITE & BLUE THEME
+       MIDNIGHT BLUE & CRISP WHITE THEME (ORIGINAL 1 STYLE + UPGRADES)
        ========================================================================== */
     :root {
+      --bg-dark: #040b1c;
+      --bg-deep: #091738;
       --white: #ffffff;
-      --ice: #f2f8ff;
-      --mist: #e3efff;
-      --pale: #cfe3ff;
-      --sky: #7cc0ff;
-      --blue: #3b82f6;
-      --royal: #1d4ed8;
-      --deep: #1e3a8a;
+      --ice: #e8f2ff;
+      --sky: #60a5fa;
+      --cyan-blue: #38bdf8;
+      --royal: #2563eb;
       --navy: #0f2350;
+      --deep-navy: #1e3a8a;
     }
 
     *, *::before, *::after {
@@ -49,33 +49,13 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background: linear-gradient(165deg, #ffffff 0%, #eef5ff 42%, #d9e8ff 100%);
-      color: var(--navy);
+      background: radial-gradient(circle at center, #091738 0%, #040b1c 75%, #020612 100%);
+      color: var(--white);
       font-family: 'Outfit', sans-serif;
     }
 
-    /* Soft moving aurora glow behind everything */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: -20%;
-      z-index: 0;
-      pointer-events: none;
-      background:
-        radial-gradient(circle at 20% 25%, rgba(124, 192, 255, 0.35) 0%, transparent 38%),
-        radial-gradient(circle at 80% 15%, rgba(59, 130, 246, 0.18) 0%, transparent 35%),
-        radial-gradient(circle at 70% 80%, rgba(147, 197, 253, 0.40) 0%, transparent 40%),
-        radial-gradient(circle at 15% 85%, rgba(191, 219, 254, 0.55) 0%, transparent 38%);
-      animation: auroraDrift 18s ease-in-out infinite alternate;
-    }
-
-    @keyframes auroraDrift {
-      0% { transform: translate3d(0, 0, 0) rotate(0deg); }
-      100% { transform: translate3d(3%, -2%, 0) rotate(6deg); }
-    }
-
     /* ==========================================================================
-       BACKGROUND CANVASES
+       BACKGROUND CANVASES (MATRIX RAIN, STARFIELD, PARTICLES, FIREWORKS, CONFETTI)
        ========================================================================== */
     #starCanvas,
     #matrixCanvas,
@@ -94,28 +74,9 @@
     #starCanvas.visible { opacity: 1; }
 
     #matrixCanvas { z-index: 2; transition: opacity 1s ease; }
-    #matrixCanvas.dimmed { opacity: 0.55; }
+    #matrixCanvas.dimmed { opacity: 0.16; }
 
     #particleCanvas { z-index: 3; }
-    #confettiCanvas { z-index: 60; }
-    #fireworksCanvas { z-index: 5; }
-
-    /* Night sky that fades in for the grand finale fireworks */
-    #nightSky {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      background:
-        radial-gradient(circle at 50% 110%, rgba(59, 130, 246, 0.45) 0%, transparent 55%),
-        radial-gradient(circle at 20% 10%, rgba(96, 165, 250, 0.18) 0%, transparent 40%),
-        linear-gradient(180deg, #050d24 0%, #0b1f4d 55%, #163a86 100%);
-      opacity: 0;
-      transition: opacity 1.6s ease;
-    }
-
-    body.night #nightSky { opacity: 1; }
-
     #balloonLayer {
       position: fixed;
       inset: 0;
@@ -123,24 +84,24 @@
       pointer-events: none;
       overflow: hidden;
     }
+    #fireworksCanvas { z-index: 5; }
+    #confettiCanvas { z-index: 60; }
 
     .balloon {
       position: absolute;
       bottom: -170px;
-      width: 52px;
-      height: 64px;
+      width: 50px;
+      height: 62px;
       border-radius: 50% 50% 48% 52% / 58% 58% 42% 42%;
-      background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.95) 0 8%, var(--bc) 46%);
+      background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.96) 0 10%, var(--bc) 48%);
       box-shadow:
-        inset -6px -8px 14px rgba(15, 35, 80, 0.16),
-        0 8px 18px rgba(37, 99, 235, 0.18);
+        inset -6px -8px 14px rgba(4, 11, 28, 0.35),
+        0 8px 20px rgba(56, 189, 248, 0.28);
       animation-name: balloonRise;
       animation-timing-function: ease-in;
       animation-fill-mode: forwards;
       will-change: transform;
     }
-
-    .balloon.white { border: 1px solid #bfdbfe; }
 
     .balloon::before {
       content: "";
@@ -159,8 +120,8 @@
       top: calc(100% + 6px);
       left: 50%;
       width: 1px;
-      height: 70px;
-      background: rgba(30, 58, 138, 0.35);
+      height: 68px;
+      background: rgba(219, 234, 254, 0.45);
     }
 
     @keyframes balloonRise {
@@ -197,37 +158,36 @@
     }
 
     @keyframes pulseHint {
-      0%, 100% { opacity: 0.75; transform: scale(0.98); }
+      0%, 100% { opacity: 0.72; transform: scale(0.98); }
       50% { opacity: 1; transform: scale(1.04); }
     }
 
     /* ==========================================================================
-       STAGE 0: TAP-TO-OPEN GIFT INTRO
+       STAGE 0: TAP-TO-OPEN GIFT INTRO (MIDNIGHT BLUE + WHITE)
        ========================================================================== */
     #stageStart {
       z-index: 30;
-      background: radial-gradient(circle at center, rgba(255, 255, 255, 0.55) 0%, rgba(219, 234, 254, 0.88) 100%);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
+      background: radial-gradient(circle at center, rgba(11, 28, 68, 0.72) 0%, rgba(4, 11, 28, 0.90) 100%);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
       cursor: pointer;
       touch-action: manipulation;
     }
 
     .start-card {
       width: min(88vw, 370px);
-      background: rgba(255, 255, 255, 0.94);
-      border: 1.5px solid rgba(59, 130, 246, 0.35);
-      border-radius: 30px;
-      padding: 30px 24px 28px;
+      background: rgba(8, 20, 50, 0.92);
+      border: 2px solid rgba(96, 165, 250, 0.55);
+      border-radius: 28px;
+      padding: 32px 24px 28px;
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 12px;
+      gap: 13px;
       box-shadow:
-        0 24px 60px rgba(30, 58, 138, 0.18),
-        0 0 0 6px rgba(255, 255, 255, 0.55),
-        0 0 50px rgba(59, 130, 246, 0.22);
+        0 24px 60px rgba(0, 0, 0, 0.8),
+        0 0 42px rgba(59, 130, 246, 0.35);
       animation: popIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
@@ -236,19 +196,19 @@
       font-weight: 700;
       letter-spacing: 2px;
       text-transform: uppercase;
-      color: var(--royal);
-      background: rgba(59, 130, 246, 0.1);
-      border: 1px solid rgba(59, 130, 246, 0.3);
+      color: #dbeafe;
+      background: rgba(59, 130, 246, 0.2);
+      border: 1px solid rgba(147, 197, 253, 0.45);
       padding: 5px 14px;
       border-radius: 999px;
     }
 
-    /* Pure CSS blue gift box with white ribbon */
+    /* CSS Royal Blue Gift Box with Crisp White Ribbon */
     .gift {
       position: relative;
       width: 112px;
-      height: 108px;
-      margin: 14px auto 2px;
+      height: 106px;
+      margin: 12px auto 2px;
       animation: giftWiggle 2.6s ease-in-out infinite;
     }
 
@@ -259,8 +219,9 @@
       width: 94px;
       height: 70px;
       background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
       border-radius: 10px;
-      box-shadow: 0 12px 26px rgba(29, 78, 216, 0.35);
+      box-shadow: 0 10px 26px rgba(37, 99, 235, 0.45);
     }
 
     .gift-body::before {
@@ -276,13 +237,14 @@
 
     .gift-lid {
       position: absolute;
-      top: 22px;
+      top: 20px;
       left: 0;
       width: 112px;
       height: 24px;
       background: linear-gradient(135deg, #60a5fa, #2563eb);
+      border: 1.5px solid rgba(255, 255, 255, 0.4);
       border-radius: 8px;
-      box-shadow: 0 4px 10px rgba(29, 78, 216, 0.3);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.45);
       transform-origin: 50% 100%;
       transition: transform 0.6s cubic-bezier(0.2, 1.4, 0.4, 1), opacity 0.6s ease;
       z-index: 2;
@@ -340,24 +302,22 @@
       font-family: 'Dancing Script', cursive;
       font-size: clamp(2rem, 6.5vw, 2.5rem);
       line-height: 1.15;
-      background: linear-gradient(90deg, #1e3a8a, #2563eb, #60a5fa);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+      color: #ffffff;
+      text-shadow: 0 0 18px rgba(96, 165, 250, 0.85);
     }
 
     .start-subtitle {
       font-size: 0.88rem;
-      color: #3b5b94;
+      color: #dbeafe;
       line-height: 1.45;
       max-width: 280px;
     }
 
     .start-open-btn {
       margin-top: 6px;
-      padding: 13px 30px;
+      padding: 13px 28px;
       border-radius: 999px;
-      border: none;
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
       background: linear-gradient(135deg, #3b82f6, #1d4ed8);
       color: #ffffff;
       font-family: inherit;
@@ -366,12 +326,12 @@
       letter-spacing: 0.3px;
       cursor: pointer;
       touch-action: manipulation;
-      box-shadow: 0 10px 26px rgba(37, 99, 235, 0.45);
+      box-shadow: 0 8px 26px rgba(59, 130, 246, 0.55);
       animation: pulseHint 1.5s ease-in-out infinite;
     }
 
     /* ==========================================================================
-       STAGE 2: CUTE BEAR WITH BIRTHDAY CAKE
+       STAGE 2: CUTE BEAR WITH BIRTHDAY CAKE (WHITE & BLUE)
        ========================================================================== */
     .bear-stage-box {
       position: relative;
@@ -388,19 +348,20 @@
       font-weight: 900;
       font-size: clamp(1.8rem, 5vw, 2.7rem);
       letter-spacing: 3px;
-      color: var(--royal);
+      color: #ffffff;
       text-shadow:
-        0 0 8px #ffffff,
-        0 0 20px rgba(96, 165, 250, 0.9),
-        0 0 36px rgba(59, 130, 246, 0.55);
+        0 0 8px #93c5fd,
+        0 0 20px #3b82f6,
+        0 0 36px #2563eb;
       margin-bottom: -6px;
+      position: relative;
     }
 
     .cute-bear-svg {
       width: clamp(180px, 42vw, 240px);
       height: auto;
-      filter: drop-shadow(0 12px 26px rgba(37, 99, 235, 0.28));
-      animation: bearBob 1.8s ease-in-out infinite;
+      filter: drop-shadow(0 12px 28px rgba(96, 165, 250, 0.45));
+      animation: bearBob 1.9s ease-in-out infinite;
     }
 
     @keyframes bearBob {
@@ -422,38 +383,39 @@
     }
 
     @keyframes glowPulse {
-      from { opacity: 0.3; }
-      to { opacity: 0.75; }
-    }
-
-    .bear-wish {
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: #3b5b94;
-      letter-spacing: 0.5px;
-      margin-top: 2px;
-    }
-
-    .bear-sparkle {
-      position: absolute;
-      color: #60a5fa;
-      font-size: 1.3rem;
-      pointer-events: none;
-      animation: twinkleStar 1.4s ease-in-out infinite;
-    }
-
-    @keyframes twinkleStar {
-      0%, 100% { opacity: 0.2; transform: scale(0.6) rotate(0deg); }
-      50% { opacity: 1; transform: scale(1.15) rotate(25deg); }
+      from { opacity: 0.35; }
+      to { opacity: 0.8; }
     }
 
     .bear-name {
       font-family: 'Dancing Script', cursive;
       font-size: clamp(1.7rem, 5vw, 2.3rem);
       font-weight: 700;
-      color: var(--deep);
-      text-shadow: 0 0 14px rgba(255, 255, 255, 0.95);
-      margin-top: -4px;
+      color: #ffffff;
+      text-shadow: 0 0 14px rgba(96, 165, 250, 0.9);
+      margin-top: -2px;
+    }
+
+    .bear-wish {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #bfdbfe;
+      letter-spacing: 0.6px;
+      margin-top: 2px;
+    }
+
+    .bear-sparkle {
+      position: absolute;
+      color: #dbeafe;
+      font-size: 1.3rem;
+      pointer-events: none;
+      text-shadow: 0 0 10px #60a5fa;
+      animation: twinkleStar 1.4s ease-in-out infinite;
+    }
+
+    @keyframes twinkleStar {
+      0%, 100% { opacity: 0.25; transform: scale(0.6) rotate(0deg); }
+      50% { opacity: 1; transform: scale(1.15) rotate(25deg); }
     }
 
     /* ==========================================================================
@@ -467,7 +429,7 @@
       width: 100%;
       max-width: 780px;
       padding: 12px 16px;
-      gap: 16px;
+      gap: 14px;
     }
 
     .speech-bubble {
@@ -476,7 +438,7 @@
       min-height: 82px;
       background: #ffffff;
       color: var(--navy);
-      border: 1.5px solid var(--pale);
+      border: 2px solid #bfdbfe;
       border-radius: 22px;
       padding: 16px 26px;
       display: flex;
@@ -484,8 +446,8 @@
       justify-content: center;
       text-align: center;
       box-shadow:
-        0 14px 32px rgba(30, 58, 138, 0.16),
-        0 0 26px rgba(96, 165, 250, 0.35);
+        0 12px 30px rgba(0, 0, 0, 0.55),
+        0 0 26px rgba(96, 165, 250, 0.5);
       opacity: 0;
       transform: translateY(-12px) scale(0.96);
       transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
@@ -500,8 +462,8 @@
       width: 18px;
       height: 18px;
       background: #ffffff;
-      border-right: 1.5px solid var(--pale);
-      border-bottom: 1.5px solid var(--pale);
+      border-right: 2px solid #bfdbfe;
+      border-bottom: 2px solid #bfdbfe;
       transform: translateX(-50%) rotate(45deg);
     }
 
@@ -521,7 +483,7 @@
       font-family: 'Dancing Script', cursive;
       font-size: clamp(1.25rem, 3.6vw, 1.65rem);
       font-weight: 700;
-      color: var(--deep);
+      color: var(--deep-navy);
       line-height: 1.35;
     }
 
@@ -529,7 +491,7 @@
       display: inline-block;
       width: 2px;
       height: 1em;
-      background: var(--blue);
+      background: var(--royal);
       margin-left: 3px;
       vertical-align: middle;
       animation: blink 0.7s infinite;
@@ -590,13 +552,13 @@
       background: #ffffff;
       border-radius: 4px 16px 16px 4px;
       padding: 8px;
-      box-shadow: 0 10px 26px rgba(30, 58, 138, 0.22);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5), 0 0 18px rgba(96, 165, 250, 0.25);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      border: 2px solid var(--mist);
+      border: 2px solid #dbeafe;
       transform: translateZ(0);
     }
 
@@ -612,7 +574,7 @@
       bottom: 0;
       left: 0;
       width: 14px;
-      background: linear-gradient(90deg, rgba(30, 58, 138, 0.14), transparent);
+      background: linear-gradient(90deg, rgba(15, 35, 80, 0.16), transparent);
       pointer-events: none;
     }
 
@@ -623,7 +585,7 @@
       bottom: 0;
       right: 0;
       width: 14px;
-      background: linear-gradient(270deg, rgba(30, 58, 138, 0.14), transparent);
+      background: linear-gradient(270deg, rgba(15, 35, 80, 0.16), transparent);
       pointer-events: none;
     }
 
@@ -643,7 +605,7 @@
       text-transform: uppercase;
       letter-spacing: 2px;
       color: var(--royal);
-      background: rgba(59, 130, 246, 0.1);
+      background: rgba(37, 99, 235, 0.1);
       padding: 4px 12px;
       border-radius: 999px;
     }
@@ -651,13 +613,13 @@
     .cover-title {
       font-family: 'Dancing Script', cursive;
       font-size: clamp(1.5rem, 4vw, 2.1rem);
-      color: var(--deep);
+      color: var(--deep-navy);
       margin-top: 6px;
     }
 
     .cover-tap-hint {
       font-size: 0.78rem;
-      color: #5b7bb5;
+      color: #4f73b8;
       animation: pulseHint 1.5s ease-in-out infinite;
     }
 
@@ -674,7 +636,7 @@
       border-radius: 10px;
       overflow: hidden;
       position: relative;
-      background: #dbe9ff;
+      background: #0a1b44;
       display: flex;
       flex-direction: column;
       transform: translateZ(0);
@@ -691,7 +653,7 @@
 
     @keyframes kenBurns {
       from { transform: scale(1) translateZ(0); }
-      to { transform: scale(1.08) translate(-1.5%, -1.5%) translateZ(0); }
+      to { transform: scale(1.07) translate(-1.2%, -1.2%) translateZ(0); }
     }
 
     .book-dots {
@@ -706,14 +668,15 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: rgba(59, 130, 246, 0.25);
+      background: rgba(255, 255, 255, 0.28);
       transition: all 0.3s ease;
     }
 
     .book-dot.active {
       width: 22px;
       border-radius: 999px;
-      background: linear-gradient(90deg, #3b82f6, #1d4ed8);
+      background: linear-gradient(90deg, #ffffff, #60a5fa);
+      box-shadow: 0 0 10px rgba(96, 165, 250, 0.7);
     }
 
     .page-photo-quote-bar {
@@ -722,13 +685,13 @@
       right: 0;
       bottom: 0;
       padding: 20px 8px 8px;
-      background: linear-gradient(transparent, rgba(15, 35, 80, 0.86));
-      color: #f2f8ff;
+      background: linear-gradient(transparent, rgba(4, 11, 28, 0.88));
+      color: #f0f6ff;
       font-size: clamp(0.62rem, 1.9vw, 0.76rem);
       font-weight: 500;
       line-height: 1.25;
       text-align: center;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
     }
 
     .page-corner-heart {
@@ -740,22 +703,20 @@
 
     .book-tap-instruction {
       font-size: 0.84rem;
-      color: var(--deep);
-      font-weight: 600;
-      letter-spacing: 0.3px;
+      color: #eaf3ff;
+      letter-spacing: 0.4px;
       display: flex;
       align-items: center;
       gap: 8px;
-      background: rgba(255, 255, 255, 0.82);
-      padding: 8px 18px;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 7px 16px;
       border-radius: 999px;
-      border: 1px solid rgba(59, 130, 246, 0.3);
-      box-shadow: 0 6px 18px rgba(30, 58, 138, 0.12);
+      border: 1px solid rgba(147, 197, 253, 0.35);
       transition: opacity 0.4s ease;
     }
 
     /* ==========================================================================
-       STAGE 4: GRAND HEART PHOTO COLLAGE
+       STAGE 4: GRAND HEART PHOTO COLLAGE (16 TILES SPIRAL REVEAL)
        ========================================================================== */
     .heart-collage-wrapper {
       position: relative;
@@ -768,12 +729,12 @@
 
     .heart-tile {
       position: absolute;
-      width: clamp(58px, 13.5vw, 100px);
-      height: clamp(58px, 13.5vw, 100px);
+      width: clamp(54px, 13.5vw, 96px);
+      height: clamp(54px, 13.5vw, 96px);
       border-radius: 14px;
       padding: 3px;
       background: #ffffff;
-      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.4);
+      box-shadow: 0 4px 18px rgba(96, 165, 250, 0.75);
       transform: translate3d(0px, 0px, 0px) scale(0);
       opacity: 0;
       transition:
@@ -790,37 +751,13 @@
 
     @keyframes tileFloat {
       0%, 100% { transform: translate3d(var(--tx), var(--ty), 0) rotate(var(--rot)); }
-      50% { transform: translate3d(var(--tx), calc(var(--ty) - 7px), 0) rotate(var(--rot)); }
-    }
-
-    body.night .heart-tile {
-      box-shadow: 0 0 18px rgba(147, 197, 253, 0.75), 0 0 36px rgba(59, 130, 246, 0.35);
-    }
-
-    body.night .heart-center-caption h2 {
-      background: linear-gradient(90deg, #ffffff 0%, #bfdbfe 25%, #ffffff 50%, #93c5fd 75%, #ffffff 100%);
-      background-size: 200% auto;
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      filter: drop-shadow(0 0 12px rgba(96, 165, 250, 0.85));
-      animation: shimmer 3s linear infinite;
-    }
-
-    @keyframes shimmer {
-      to { background-position: 200% center; }
-    }
-
-    body.night .pill-btn.ghost {
-      background: rgba(255, 255, 255, 0.12);
-      color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.55);
+      50% { transform: translate3d(var(--tx), calc(var(--ty) - 6px), 0) rotate(var(--rot)); }
     }
 
     .heart-tile:hover {
       z-index: 40 !important;
       transform: translate3d(var(--tx), var(--ty), 0) scale(1.25) !important;
-      box-shadow: 0 0 24px #3b82f6, 0 0 40px #93c5fd;
+      box-shadow: 0 0 24px #ffffff, 0 0 40px #38bdf8;
     }
 
     .heart-tile img {
@@ -833,7 +770,7 @@
 
     .heart-center-caption {
       position: absolute;
-      bottom: -40px;
+      bottom: -8px;
       z-index: 50;
       text-align: center;
       width: 100%;
@@ -854,13 +791,19 @@
 
     .heart-center-caption h2 {
       font-family: 'Dancing Script', cursive;
-      font-size: clamp(1.6rem, 4.5vw, 2.3rem);
-      background: linear-gradient(90deg, #1e3a8a, #2563eb, #60a5fa);
+      font-size: clamp(1.55rem, 4.5vw, 2.25rem);
+      background: linear-gradient(90deg, #ffffff 0%, #bfdbfe 25%, #ffffff 50%, #93c5fd 75%, #ffffff 100%);
+      background-size: 200% auto;
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      filter: drop-shadow(0 2px 6px rgba(255, 255, 255, 0.95));
+      filter: drop-shadow(0 0 14px rgba(59, 130, 246, 0.9));
+      animation: shimmer 3s linear infinite;
       padding: 0 8px;
+    }
+
+    @keyframes shimmer {
+      to { background-position: 200% center; }
     }
 
     .caption-btns {
@@ -871,37 +814,38 @@
     }
 
     .pill-btn {
-      padding: 9px 20px;
+      padding: 9px 19px;
       border-radius: 999px;
       font-family: inherit;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 700;
       cursor: pointer;
       touch-action: manipulation;
     }
 
     .pill-btn.primary {
-      border: none;
+      border: 1px solid rgba(255, 255, 255, 0.45);
       background: linear-gradient(135deg, #3b82f6, #1d4ed8);
       color: #ffffff;
-      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4);
+      box-shadow: 0 6px 20px rgba(59, 130, 246, 0.55);
     }
 
     .pill-btn.ghost {
-      border: 1.5px solid rgba(59, 130, 246, 0.5);
-      background: rgba(255, 255, 255, 0.9);
-      color: var(--royal);
-      box-shadow: 0 6px 16px rgba(30, 58, 138, 0.12);
+      border: 1px solid rgba(147, 197, 253, 0.55);
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
     }
 
     /* ==========================================================================
-       MODALS: PHOTO LIGHTBOX + BIRTHDAY LETTER
+       MODALS: GALLERY LIGHTBOX + BIRTHDAY LETTER
        ========================================================================== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 150;
-      background: rgba(15, 35, 80, 0.5);
+      background: rgba(4, 11, 28, 0.84);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       display: none;
@@ -920,27 +864,26 @@
       border-radius: 22px;
       padding: 12px 12px 16px;
       text-align: center;
-      box-shadow: 0 0 40px rgba(59, 130, 246, 0.55);
+      box-shadow: 0 0 38px rgba(96, 165, 250, 0.65);
       animation: popIn 0.3s ease forwards;
     }
 
     .lightbox-card img {
       width: 100%;
-      max-height: 62vh;
+      max-height: 60vh;
       object-fit: cover;
       border-radius: 16px;
       margin-bottom: 12px;
+      transition: opacity 0.2s ease;
     }
 
     .lightbox-quote {
       font-family: 'Dancing Script', cursive;
       font-size: 1.45rem;
-      color: var(--deep);
+      color: var(--deep-navy);
       font-weight: 700;
       padding: 0 8px;
     }
-
-    #lightboxImg { transition: opacity 0.2s ease; }
 
     .gallery-nav {
       display: flex;
@@ -955,14 +898,14 @@
       width: 42px;
       height: 42px;
       border-radius: 50%;
-      border: 1.5px solid rgba(59, 130, 246, 0.4);
+      border: 1.5px solid rgba(59, 130, 246, 0.45);
       background: #ffffff;
       color: var(--royal);
       font-size: 1.4rem;
       font-weight: 700;
       line-height: 1;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(30, 58, 138, 0.15);
+      box-shadow: 0 4px 12px rgba(30, 58, 138, 0.16);
     }
 
     .gallery-count {
@@ -979,12 +922,12 @@
       width: 36px;
       height: 36px;
       border-radius: 50%;
-      border: none;
+      border: 2px solid #ffffff;
       background: linear-gradient(135deg, #3b82f6, #1d4ed8);
       color: #ffffff;
       font-size: 1rem;
       cursor: pointer;
-      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.45);
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.55);
       z-index: 2;
     }
 
@@ -998,9 +941,9 @@
         repeating-linear-gradient(180deg, transparent 0 31px, rgba(59, 130, 246, 0.1) 31px 32px),
         #ffffff;
       border-radius: 24px;
-      border-top: 6px solid var(--blue);
+      border-top: 6px solid #2563eb;
       padding: 28px 26px 22px;
-      box-shadow: 0 20px 50px rgba(15, 35, 80, 0.35), 0 0 40px rgba(96, 165, 250, 0.4);
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.6), 0 0 40px rgba(96, 165, 250, 0.45);
       animation: popIn 0.35s ease forwards;
     }
 
@@ -1029,17 +972,17 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .letter-sign.reveal { animation: letterIn 0.6s ease forwards; }
-
     .letter-sign {
       opacity: 0;
       transform: translateY(8px);
       margin-top: 16px;
       font-family: 'Dancing Script', cursive;
       font-size: 1.5rem;
-      color: var(--deep);
+      color: var(--deep-navy);
       text-align: right;
     }
+
+    .letter-sign.reveal { animation: letterIn 0.6s ease forwards; }
 
     .letter-close {
       display: block;
@@ -1050,9 +993,8 @@
 <body>
 
   <!-- ========================================================================
-       BACKGROUND LAYERS
+       BACKGROUND CANVASES
        ======================================================================== -->
-  <div id="nightSky"></div>
   <canvas id="starCanvas"></canvas>
   <canvas id="matrixCanvas"></canvas>
   <canvas id="particleCanvas"></canvas>
@@ -1061,7 +1003,7 @@
   <canvas id="confettiCanvas"></canvas>
 
   <!-- ========================================================================
-       STAGE 0: TAP-TO-OPEN GIFT INTRO
+       STAGE 0: TAP-TO-OPEN GIFT INTRO (STARTS MUSIC & COUNTDOWN TOGETHER)
        ======================================================================== -->
   <div id="stageStart" class="stage-layer active">
     <div class="start-card">
@@ -1077,7 +1019,7 @@
   </div>
 
   <!-- ========================================================================
-       STAGE 2: CUTE BEAR HOLDING CAKE
+       STAGE 2: CUTE BEAR HOLDING CAKE WITH ARCHED CANDLE TEXT
        ======================================================================== -->
   <div id="stageBear" class="stage-layer">
     <div class="bear-stage-box">
@@ -1088,33 +1030,33 @@
       <span class="bear-sparkle" style="top:-6%;right:12%;animation-delay:0.6s;">✦</span>
       <div class="candle-arch">🕯️ HAPPY BIRTHDAY 🕯️</div>
       <svg class="cute-bear-svg" viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg">
-        <path d="M45 95 C45 88, 35 88, 35 95 C35 102, 45 108, 45 112 C45 108, 55 102, 55 95 C55 88, 45 88, 45 95 Z" fill="#3b82f6" opacity="0.85"/>
-        <path d="M215 85 C215 78, 205 78, 205 85 C205 92, 215 98, 215 102 C215 98, 225 92, 225 85 C225 78, 215 78, 215 85 Z" fill="#60a5fa" opacity="0.85"/>
+        <path d="M45 95 C45 88, 35 88, 35 95 C35 102, 45 108, 45 112 C45 108, 55 102, 55 95 C55 88, 45 88, 45 95 Z" fill="#60a5fa" opacity="0.9"/>
+        <path d="M215 85 C215 78, 205 78, 205 85 C205 92, 215 98, 215 102 C215 98, 225 92, 225 85 C225 78, 215 78, 215 85 Z" fill="#ffffff" opacity="0.9"/>
         <circle cx="82" cy="78" r="24" fill="#ffffff" stroke="#1e3a8a" stroke-width="4"/>
         <circle cx="82" cy="78" r="12" fill="#cfe3ff"/>
         <circle cx="178" cy="78" r="24" fill="#ffffff" stroke="#1e3a8a" stroke-width="4"/>
         <circle cx="178" cy="78" r="12" fill="#cfe3ff"/>
-        <polygon points="130,22 108,68 152,68" fill="#3b82f6" stroke="#1e3a8a" stroke-width="3.5"/>
+        <polygon points="130,22 108,68 152,68" fill="#2563eb" stroke="#1e3a8a" stroke-width="3.5"/>
         <path d="M119 46 L141 46 M114 57 L146 57" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
         <circle cx="130" cy="20" r="7" fill="#ffffff" stroke="#1e3a8a" stroke-width="2.5"/>
         <ellipse cx="130" cy="115" rx="62" ry="52" fill="#ffffff" stroke="#1e3a8a" stroke-width="4"/>
-        <ellipse cx="88" cy="122" rx="11" ry="7" fill="#93c5fd" opacity="0.75"/>
-        <ellipse cx="172" cy="122" rx="11" ry="7" fill="#93c5fd" opacity="0.75"/>
+        <ellipse cx="88" cy="122" rx="11" ry="7" fill="#93c5fd" opacity="0.8"/>
+        <ellipse cx="172" cy="122" rx="11" ry="7" fill="#93c5fd" opacity="0.8"/>
         <circle cx="104" cy="110" r="5.5" fill="#0f2350"/>
         <circle cx="102" cy="108" r="2" fill="#ffffff"/>
         <circle cx="156" cy="110" r="5.5" fill="#0f2350"/>
         <circle cx="154" cy="108" r="2" fill="#ffffff"/>
-        <ellipse cx="130" cy="124" rx="16" ry="12" fill="#f2f8ff"/>
+        <ellipse cx="130" cy="124" rx="16" ry="12" fill="#eff6ff"/>
         <ellipse cx="130" cy="119" rx="6" ry="4.5" fill="#1e3a8a"/>
         <path d="M124 126 Q130 132 136 126" fill="none" stroke="#1e3a8a" stroke-width="3" stroke-linecap="round"/>
         <path d="M82 155 Q75 225 95 235 L165 235 Q185 225 178 155 Z" fill="#ffffff" stroke="#1e3a8a" stroke-width="4"/>
-        <rect x="92" y="172" width="76" height="42" rx="8" fill="#e3efff" stroke="#1e3a8a" stroke-width="3.5"/>
+        <rect x="92" y="172" width="76" height="42" rx="8" fill="#e8f2ff" stroke="#1e3a8a" stroke-width="3.5"/>
         <path d="M92 185 Q102 195 112 185 Q122 195 132 185 Q142 195 152 185 Q160 195 168 185" fill="none" stroke="#3b82f6" stroke-width="5" stroke-linecap="round"/>
         <circle cx="106" cy="170" r="5" fill="#2563eb"/>
         <circle cx="130" cy="170" r="5" fill="#2563eb"/>
         <circle cx="154" cy="170" r="5" fill="#2563eb"/>
         <rect x="126" y="146" width="8" height="22" fill="#ffffff" stroke="#1e3a8a" stroke-width="2.5"/>
-        <path d="M126 152 L134 156 M126 160 L134 164" stroke="#60a5fa" stroke-width="2"/>
+        <path d="M126 152 L134 156 M126 160 L134 164" stroke="#3b82f6" stroke-width="2"/>
         <circle class="flame-glow" cx="130" cy="139" r="13" fill="#fde68a"/>
         <path class="flame" d="M130 132 Q137 142 130 146 Q123 142 130 132 Z" fill="#fbbf24"/>
         <ellipse cx="88" cy="192" rx="16" ry="12" fill="#ffffff" stroke="#1e3a8a" stroke-width="3.5"/>
@@ -1126,7 +1068,7 @@
   </div>
 
   <!-- ========================================================================
-       STAGE 3: INTERACTIVE 3D PHOTO ALBUM + TYPEWRITER QUOTE BUBBLE
+       STAGE 3: INTERACTIVE 3D PHOTO ALBUM BOOK + TYPEWRITER QUOTE BUBBLE
        ======================================================================== -->
   <div id="stageBook" class="stage-layer">
     <div class="book-scene-wrapper">
@@ -1159,7 +1101,7 @@
       <div id="heartCaption" class="heart-center-caption">
         <h2>Happy Birthday, Avegail Polinar Allen! 💙</h2>
         <div class="caption-btns">
-          <button id="openLetterBtn" class="pill-btn primary" type="button">💌 Read My Message</button>
+          <button id="openLetterBtn" class="pill-btn primary" type="button">✉️ Read My Message</button>
           <button id="openGalleryBtn" class="pill-btn ghost" type="button">🖼️ Gallery</button>
           <button id="replayShowBtn" class="pill-btn ghost" type="button">🔄 Replay Surprise</button>
         </div>
@@ -1168,7 +1110,7 @@
   </div>
 
   <!-- ========================================================================
-       MODALS
+       MODALS: GALLERY LIGHTBOX + BIRTHDAY LETTER
        ======================================================================== -->
   <div id="photoLightbox" class="modal-backdrop">
     <div class="lightbox-card" id="lightboxCard">
@@ -1193,7 +1135,7 @@
   </div>
 
   <!-- ========================================================================
-       JAVASCRIPT
+       JAVASCRIPT: ORIGINAL 1 FLOW IN WHITE & BLUE + ENHANCEMENTS
        ======================================================================== -->
   <script>
     const HER_MEMORIES = [
@@ -1241,7 +1183,7 @@
 
     const COUNTDOWN_WORDS = ["3", "2", "1", "HAPPY", "BIRTHDAY", "TO", "AVEGAIL", "❤"];
 
-    // Edit this message anytime — it appears when she taps "💌 Read My Message"
+    // Edit this message anytime — appears when she taps "✉️ Read My Message"
     const LETTER_TEXT = `Happy Birthday! 💙
 
 On your special day, I just want to remind you how truly amazing you are. Your smile brightens every room, your kindness touches everyone around you, and your laughter is one of the best gifts this world has.
@@ -1251,7 +1193,7 @@ May this new chapter of your life bring you endless joy, good health, beautiful 
 Here's to you — today and always! 🎂✨`;
 
     /* ========================================================================
-       PRE-FETCH & DECODE ALL 8 PHOTOS
+       PRE-FETCH & GPU DECODE ALL 8 PHOTOS IN BACKGROUND
        ======================================================================== */
     HER_MEMORIES.forEach(item => {
       const img = new Image();
@@ -1260,54 +1202,39 @@ Here's to you — today and always! 🎂✨`;
     });
 
     /* ========================================================================
-       BACKGROUND LAYER 1: SOFT SNOWFALL + BOKEH + FLOATING BLUE HEARTS
+       BACKGROUND LAYER 1: TWINKLING WHITE/BLUE STARS + FLOATING TINY HEARTS
        ======================================================================== */
     const starCanvas = document.getElementById('starCanvas');
     const sCtx = starCanvas.getContext('2d');
-    let flakes = [];
-    let bokeh = [];
+    let stars = [];
     let floatingHearts = [];
 
     function initStars() {
       starCanvas.width = window.innerWidth;
       starCanvas.height = window.innerHeight;
-      const W = starCanvas.width;
-      const H = starCanvas.height;
-
-      flakes = [];
-      const count = Math.min(110, Math.floor((W * H) / 9000));
+      stars = [];
+      const count = Math.min(130, Math.floor((starCanvas.width * starCanvas.height) / 8500));
       for (let i = 0; i < count; i++) {
-        flakes.push({
-          x: Math.random() * W,
-          y: Math.random() * H,
-          r: Math.random() * 2.4 + 0.8,
-          vy: 0.25 + Math.random() * 0.7,
-          phase: Math.random() * Math.PI * 2,
-          alpha: 0.35 + Math.random() * 0.5
-        });
-      }
-
-      bokeh = [];
-      for (let i = 0; i < 9; i++) {
-        bokeh.push({
-          x: Math.random() * W,
-          y: Math.random() * H,
-          r: 30 + Math.random() * 60,
-          vx: (Math.random() - 0.5) * 0.15,
-          vy: (Math.random() - 0.5) * 0.15,
-          alpha: 0.06 + Math.random() * 0.08
+        stars.push({
+          x: Math.random() * starCanvas.width,
+          y: Math.random() * starCanvas.height,
+          r: Math.random() * 1.6 + 0.5,
+          alpha: Math.random(),
+          da: (Math.random() * 0.016 + 0.004) * (Math.random() < 0.5 ? 1 : -1),
+          tint: i % 3 === 0 ? '147, 197, 253' : '255, 255, 255'
         });
       }
 
       floatingHearts = [];
       for (let i = 0; i < 12; i++) {
         floatingHearts.push({
-          x: Math.random() * W,
-          y: Math.random() * H,
-          size: 8 + Math.random() * 8,
-          vy: -(0.3 + Math.random() * 0.45),
+          x: Math.random() * starCanvas.width,
+          y: Math.random() * starCanvas.height,
+          size: 8 + Math.random() * 7,
+          vy: -(0.35 + Math.random() * 0.45),
           vx: (Math.random() - 0.5) * 0.25,
-          alpha: 0.25 + Math.random() * 0.35
+          alpha: 0.32 + Math.random() * 0.38,
+          isWhite: i % 3 === 0
         });
       }
     }
@@ -1327,34 +1254,14 @@ Here's to you — today and always! 🎂✨`;
     }
 
     function animateStars() {
-      const W = starCanvas.width;
-      const H = starCanvas.height;
-      sCtx.clearRect(0, 0, W, H);
+      sCtx.clearRect(0, 0, starCanvas.width, starCanvas.height);
 
-      for (const b of bokeh) {
-        b.x += b.vx;
-        b.y += b.vy;
-        if (b.x < -b.r) b.x = W + b.r;
-        if (b.x > W + b.r) b.x = -b.r;
-        if (b.y < -b.r) b.y = H + b.r;
-        if (b.y > H + b.r) b.y = -b.r;
-        sCtx.fillStyle = isNight ? `rgba(96, 165, 250, ${b.alpha * 1.4})` : `rgba(96, 165, 250, ${b.alpha})`;
+      for (const st of stars) {
+        st.alpha += st.da;
+        if (st.alpha > 1 || st.alpha < 0.15) st.da *= -1;
+        sCtx.fillStyle = `rgba(${st.tint}, ${Math.max(0.1, st.alpha)})`;
         sCtx.beginPath();
-        sCtx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
-        sCtx.fill();
-      }
-
-      for (const f of flakes) {
-        f.phase += 0.012;
-        f.y += f.vy;
-        f.x += Math.sin(f.phase) * 0.35;
-        if (f.y > H + 6) {
-          f.y = -6;
-          f.x = Math.random() * W;
-        }
-        sCtx.fillStyle = isNight ? `rgba(255, 255, 255, ${f.alpha * 0.85})` : `rgba(96, 165, 250, ${f.alpha * 0.7})`;
-        sCtx.beginPath();
-        sCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        sCtx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
         sCtx.fill();
       }
 
@@ -1362,10 +1269,12 @@ Here's to you — today and always! 🎂✨`;
         h.x += h.vx;
         h.y += h.vy;
         if (h.y < -20) {
-          h.y = H + 20;
-          h.x = Math.random() * W;
+          h.y = starCanvas.height + 20;
+          h.x = Math.random() * starCanvas.width;
         }
-        sCtx.fillStyle = isNight ? `rgba(147, 197, 253, ${h.alpha})` : `rgba(59, 130, 246, ${h.alpha})`;
+        sCtx.fillStyle = h.isWhite
+          ? `rgba(255, 255, 255, ${h.alpha})`
+          : `rgba(96, 165, 250, ${h.alpha})`;
         drawTinyHeart(sCtx, h.x, h.y, h.size);
       }
 
@@ -1373,90 +1282,60 @@ Here's to you — today and always! 🎂✨`;
     }
 
     /* ========================================================================
-       BACKGROUND LAYER 2: TWINKLING SPARKLE FIELD
+       BACKGROUND LAYER 2: ORIGINAL BLUE & WHITE DIGITAL MATRIX RAIN
        ======================================================================== */
     const matrixCanvas = document.getElementById('matrixCanvas');
     const mCtx = matrixCanvas.getContext('2d');
-    let sparkles = [];
-    let isNight = false;
+    const matrixChars = 'HAPPYBIRTHDAYAVEGAIL01010123456789♥';
+    const fontSize = 16;
+    let drops = [];
 
     function initMatrix() {
       matrixCanvas.width = window.innerWidth;
       matrixCanvas.height = window.innerHeight;
-      const W = matrixCanvas.width;
-      const H = matrixCanvas.height;
-      sparkles = [];
-      const count = Math.min(70, Math.floor((W * H) / 16000));
-      for (let i = 0; i < count; i++) {
-        sparkles.push({
-          x: Math.random() * W,
-          y: Math.random() * H,
-          size: 3 + Math.random() * 7,
-          phase: Math.random() * Math.PI * 2,
-          speed: 0.02 + Math.random() * 0.04,
-          drift: 0.05 + Math.random() * 0.15
-        });
+      const cols = Math.floor(matrixCanvas.width / fontSize);
+      drops = [];
+      for (let i = 0; i < cols; i++) {
+        drops[i] = Math.random() * -40;
       }
     }
 
-    function drawSparkle(ctx, x, y, s) {
-      ctx.beginPath();
-      ctx.moveTo(x, y - s);
-      ctx.quadraticCurveTo(x, y, x + s, y);
-      ctx.quadraticCurveTo(x, y, x, y + s);
-      ctx.quadraticCurveTo(x, y, x - s, y);
-      ctx.quadraticCurveTo(x, y, x, y - s);
-      ctx.closePath();
-      ctx.fill();
-    }
+    let lastMatrixTick = 0;
+    function animateMatrix(ts) {
+      if (ts - lastMatrixTick > 42) {
+        lastMatrixTick = ts;
+        mCtx.fillStyle = 'rgba(4, 11, 28, 0.18)';
+        mCtx.fillRect(0, 0, matrixCanvas.width, matrixCanvas.height);
 
-    function animateMatrix() {
-      const W = matrixCanvas.width;
-      const H = matrixCanvas.height;
-      mCtx.clearRect(0, 0, W, H);
-      for (const s of sparkles) {
-        s.phase += s.speed;
-        s.y -= s.drift;
-        if (s.y < -10) {
-          s.y = H + 10;
-          s.x = Math.random() * W;
+        mCtx.font = `bold ${fontSize}px 'Share Tech Mono', monospace`;
+        for (let i = 0; i < drops.length; i++) {
+          const ch = matrixChars[Math.floor(Math.random() * matrixChars.length)];
+          const x = i * fontSize;
+          const y = drops[i] * fontSize;
+
+          if (i % 5 === 0) mCtx.fillStyle = '#ffffff';
+          else if (i % 2 === 0) mCtx.fillStyle = '#60a5fa';
+          else mCtx.fillStyle = '#2563eb';
+
+          mCtx.fillText(ch, x, y);
+
+          if (y > matrixCanvas.height && Math.random() > 0.975) {
+            drops[i] = 0;
+          }
+          drops[i] += 0.85;
         }
-        const tw = (Math.sin(s.phase) + 1) / 2;
-        const size = s.size * (0.4 + tw * 0.8);
-        mCtx.fillStyle = isNight
-          ? `rgba(255, 255, 255, ${0.25 + tw * 0.75})`
-          : `rgba(59, 130, 246, ${0.15 + tw * 0.6})`;
-        drawSparkle(mCtx, s.x, s.y, size);
       }
       requestAnimationFrame(animateMatrix);
     }
 
     /* ========================================================================
-       STAGE 1: BLUE PARTICLE MORPHING COUNTDOWN
+       STAGE 1: CRISP WHITE & BLUE PARTICLE MORPHING ENGINE (INTERACTIVE)
        ======================================================================== */
     const particleCanvas = document.getElementById('particleCanvas');
     const pCtx = particleCanvas.getContext('2d');
     const offscreen = document.createElement('canvas');
     const offCtx = offscreen.getContext('2d');
-    const PARTICLE_COLORS = ['#1e3a8a', '#1d4ed8', '#2563eb', '#3b82f6', '#60a5fa'];
 
-    // Pre-rendered glowing dots (fast to draw thousands per frame on phones)
-    const PARTICLE_SPRITES = PARTICLE_COLORS.map(color => {
-      const c = document.createElement('canvas');
-      c.width = 32;
-      c.height = 32;
-      const g = c.getContext('2d');
-      const grad = g.createRadialGradient(16, 16, 0, 16, 16, 16);
-      grad.addColorStop(0, '#ffffff');
-      grad.addColorStop(0.25, color);
-      grad.addColorStop(0.55, color + '88');
-      grad.addColorStop(1, color + '00');
-      g.fillStyle = grad;
-      g.fillRect(0, 0, 32, 32);
-      return c;
-    });
-
-    // Touch/mouse makes the countdown particles scatter playfully
     const pointer = { x: -9999, y: -9999, active: false, timer: null };
     function setPointer(x, y) {
       pointer.x = x;
@@ -1530,13 +1409,14 @@ Here's to you — today and always! 🎂✨`;
       const needed = targetPoints.length;
 
       while (morphParticles.length < needed) {
+        const r = Math.random();
         morphParticles.push({
           x: particleCanvas.width / 2 + (Math.random() - 0.5) * 350,
           y: particleCanvas.height / 2 + (Math.random() - 0.5) * 250,
           tx: particleCanvas.width / 2,
           ty: particleCanvas.height / 2,
-          size: Math.random() * 2.2 + 1.5,
-          sprite: PARTICLE_SPRITES[Math.floor(Math.random() * PARTICLE_SPRITES.length)],
+          size: Math.random() * 2.2 + 1.6,
+          color: r < 0.38 ? '#ffffff' : (r < 0.72 ? '#60a5fa' : '#2563eb'),
           tw: Math.random() * Math.PI * 2,
           active: true
         });
@@ -1575,25 +1455,26 @@ Here's to you — today and always! 🎂✨`;
             const d2 = dx * dx + dy * dy;
             if (d2 < 6400 && d2 > 0.01) {
               const d = Math.sqrt(d2);
-              const f = (80 - d) * 0.5;
+              const f = (80 - d) * 0.45;
               p.x += (dx / d) * f;
               p.y += (dy / d) * f;
             }
           }
-          p.tw += 0.15;
-          const s = p.size * (2.4 + Math.sin(p.tw) * 0.5);
-          pCtx.drawImage(p.sprite, p.x - s, p.y - s, s * 2, s * 2);
+          p.tw += 0.12;
+          const sz = p.size * (0.9 + Math.sin(p.tw) * 0.22);
+          pCtx.fillStyle = p.color;
+          pCtx.fillRect(p.x - sz, p.y - sz, sz * 2, sz * 2);
         }
       }
       requestAnimationFrame(animateParticles);
     }
 
     /* ========================================================================
-       CONFETTI ENGINE (BLUE, WHITE & SILVER)
+       CONFETTI ENGINE (CRISP WHITE, ICE BLUE & ROYAL BLUE)
        ======================================================================== */
     const confettiCanvas = document.getElementById('confettiCanvas');
     const cCtx = confettiCanvas.getContext('2d');
-    const CONFETTI_COLORS = ['#1d4ed8', '#2563eb', '#3b82f6', '#60a5fa', '#93c5fd', '#bfdbfe', '#cbd5e1', '#ffffff'];
+    const CONFETTI_COLORS = ['#ffffff', '#dbeafe', '#93c5fd', '#60a5fa', '#3b82f6', '#2563eb'];
     let confetti = [];
     let confettiRunning = false;
 
@@ -1606,9 +1487,9 @@ Here's to you — today and always! 🎂✨`;
       return {
         x, y, vx, vy,
         w: 6 + Math.random() * 6,
-        h: 8 + Math.random() * 8,
+        h: 8 + Math.random() * 7,
         rot: Math.random() * Math.PI,
-        vr: (Math.random() - 0.5) * 0.3,
+        vr: (Math.random() - 0.5) * 0.28,
         tilt: Math.random() * Math.PI * 2,
         color: CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)],
         life: 0,
@@ -1623,20 +1504,20 @@ Here's to you — today and always! 🎂✨`;
       }
     }
 
-    function burstConfetti(x, y, count = 140) {
+    function burstConfetti(x, y, count = 130) {
       for (let i = 0; i < count; i++) {
         const angle = Math.random() * Math.PI * 2;
         const speed = 4 + Math.random() * 9;
-        confetti.push(makeConfettiPiece(x, y, Math.cos(angle) * speed, Math.sin(angle) * speed - 5, 170 + Math.random() * 90));
+        confetti.push(makeConfettiPiece(x, y, Math.cos(angle) * speed, Math.sin(angle) * speed - 5, 160 + Math.random() * 90));
       }
       startConfettiLoop();
     }
 
-    function rainConfetti(count = 120) {
+    function rainConfetti(count = 100) {
       const W = confettiCanvas.width;
       const H = confettiCanvas.height;
       for (let i = 0; i < count; i++) {
-        confetti.push(makeConfettiPiece(Math.random() * W, -20 - Math.random() * H * 0.6, (Math.random() - 0.5) * 2, 1.5 + Math.random() * 2.5, 420 + Math.random() * 120));
+        confetti.push(makeConfettiPiece(Math.random() * W, -20 - Math.random() * H * 0.6, (Math.random() - 0.5) * 2, 1.5 + Math.random() * 2.5, 400 + Math.random() * 120));
       }
       startConfettiLoop();
     }
@@ -1664,11 +1545,6 @@ Here's to you — today and always! 🎂✨`;
         cCtx.globalAlpha = fade;
         cCtx.fillStyle = p.color;
         cCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-        if (p.color === '#ffffff') {
-          cCtx.strokeStyle = '#bfdbfe';
-          cCtx.lineWidth = 1;
-          cCtx.strokeRect(-p.w / 2, -p.h / 2, p.w, p.h);
-        }
         cCtx.restore();
 
         if (p.life > p.maxLife || p.y > H + 40) confetti.splice(i, 1);
@@ -1687,7 +1563,7 @@ Here's to you — today and always! 🎂✨`;
        ======================================================================== */
     const fwCanvas = document.getElementById('fireworksCanvas');
     const fwCtx = fwCanvas.getContext('2d');
-    const FW_COLORS = ['#ffffff', '#dbeafe', '#bfdbfe', '#93c5fd', '#60a5fa', '#3b82f6'];
+    const FW_COLORS = ['#ffffff', '#dbeafe', '#bfdbfe', '#93c5fd', '#60a5fa', '#38bdf8'];
     let rockets = [];
     let sparks = [];
     let fireworksOn = false;
@@ -1710,17 +1586,17 @@ Here's to you — today and always! 🎂✨`;
         x: W * (0.12 + Math.random() * 0.76),
         y: H + 10,
         vx: (Math.random() - 0.5) * 1.2,
-        vy: -(Math.sqrt(H) * 0.36 + Math.random() * 2.5),
+        vy: -(Math.sqrt(H) * 0.36 + Math.random() * 2.4),
         color: pickFwColor()
       });
     }
 
     function explodeRocket(r) {
-      const count = 60 + Math.floor(Math.random() * 30);
+      const count = 55 + Math.floor(Math.random() * 25);
       const ring = Math.random() < 0.35;
       for (let i = 0; i < count; i++) {
         const a = (i / count) * Math.PI * 2 + Math.random() * 0.1;
-        const sp = ring ? 3.2 + Math.random() * 0.4 : 1 + Math.random() * 3.6;
+        const sp = ring ? 3.2 + Math.random() * 0.4 : 1 + Math.random() * 3.5;
         sparks.push({
           x: r.x,
           y: r.y,
@@ -1790,7 +1666,7 @@ Here's to you — today and always! 🎂✨`;
       if (!fireworksOn) return;
       launchRocket();
       if (Math.random() < 0.3) launchRocket();
-      fwLaunchTimer = setTimeout(scheduleNextRocket, 650 + Math.random() * 900);
+      fwLaunchTimer = setTimeout(scheduleNextRocket, 700 + Math.random() * 900);
     }
 
     function startFireworks() {
@@ -1811,18 +1687,18 @@ Here's to you — today and always! 🎂✨`;
     }
 
     /* ========================================================================
-       FLOATING BALLOONS
+       FLOATING BALLOONS (WHITE & BLUE)
        ======================================================================== */
     const balloonLayer = document.getElementById('balloonLayer');
-    const BALLOON_COLORS = ['#3b82f6', '#60a5fa', '#93c5fd', '#1d4ed8', '#ffffff', '#bfdbfe'];
+    const BALLOON_COLORS = ['#ffffff', '#3b82f6', '#93c5fd', '#2563eb', '#e0f2fe', '#60a5fa'];
 
-    function releaseBalloons(n = 12) {
+    function releaseBalloons(n = 10) {
       for (let i = 0; i < n; i++) {
         const b = document.createElement('div');
         const color = BALLOON_COLORS[i % BALLOON_COLORS.length];
-        b.className = 'balloon' + (color === '#ffffff' ? ' white' : '');
+        b.className = 'balloon';
         b.style.setProperty('--bc', color);
-        b.style.setProperty('--s', (0.75 + Math.random() * 0.5).toFixed(2));
+        b.style.setProperty('--s', (0.75 + Math.random() * 0.45).toFixed(2));
         b.style.left = (3 + Math.random() * 88) + 'vw';
         b.style.animationDuration = (6 + Math.random() * 4).toFixed(2) + 's';
         b.style.animationDelay = (Math.random() * 1.4).toFixed(2) + 's';
@@ -1832,7 +1708,7 @@ Here's to you — today and always! 🎂✨`;
     }
 
     /* ========================================================================
-       STAGE 3: 3D INTERACTIVE FLIPBOOK
+       STAGE 3: 3D INTERACTIVE FLIPBOOK BUILDER (TAP OR SWIPE + DOTS)
        ======================================================================== */
     const stageStart = document.getElementById('stageStart');
     const stageBear = document.getElementById('stageBear');
@@ -1875,6 +1751,15 @@ Here's to you — today and always! 🎂✨`;
       next();
     }
 
+    function renderBookDots() {
+      bookDots.innerHTML = '';
+      for (let i = 0; i < totalSheets; i++) {
+        const d = document.createElement('span');
+        d.className = 'book-dot' + (i === currentSheetIndex ? ' active' : '');
+        bookDots.appendChild(d);
+      }
+    }
+
     function buildBookPages() {
       book3d.innerHTML = '';
       book3d.classList.remove('is-open');
@@ -1908,7 +1793,7 @@ Here's to you — today and always! 🎂✨`;
             <div class="cover-tap-hint">Tap to open 💙</div>
             <svg class="cover-hands-svg" viewBox="0 0 220 150" xmlns="http://www.w3.org/2000/svg">
               <path d="M110 42 C110 26, 84 26, 84 44 C84 62, 110 76, 110 88 C110 76, 136 62, 136 44 C136 26, 110 26, 110 42 Z"
-                    fill="#3b82f6" stroke="#1e3a8a" stroke-width="3.5"/>
+                    fill="#2563eb" stroke="#1e3a8a" stroke-width="3.5"/>
               <path d="M38 148 L48 106 C50 96, 62 96, 62 106 L62 100 C62 90, 74 90, 74 100 L74 98 C74 88, 86 88, 86 98 L86 105 C92 98, 102 104, 96 115 L84 148 Z"
                     fill="#ffe7d6" stroke="#1e3a8a" stroke-width="3.5" stroke-linejoin="round"/>
               <path d="M182 148 L172 106 C170 96, 158 96, 158 106 L158 100 C158 90, 146 90, 146 100 L146 98 C146 88, 134 88, 134 98 L134 105 C128 98, 118 104, 124 115 L136 148 Z"
@@ -1953,17 +1838,9 @@ Here's to you — today and always! 🎂✨`;
       renderBookDots();
     }
 
-    function renderBookDots() {
-      bookDots.innerHTML = '';
-      for (let i = 0; i < totalSheets; i++) {
-        const d = document.createElement('span');
-        d.className = 'book-dot' + (i === currentSheetIndex ? ' active' : '');
-        bookDots.appendChild(d);
-      }
-    }
-
     function handleBookTap() {
       if (bookFinished) return;
+      ensureAudioRunning();
       playWhoosh();
 
       if (currentSheetIndex < totalSheets - 1) {
@@ -1983,9 +1860,9 @@ Here's to you — today and always! 🎂✨`;
         typeQuoteInBubble(quote);
 
         if (currentSheetIndex === totalSheets - 1) {
-          bookHint.innerHTML = `<span>👆 Tap once more for the Grand Finale 💙✨</span>`;
+          bookHint.innerHTML = `<span>👆 Tap once more for the Grand Finale ✨</span>`;
         } else {
-          bookHint.innerHTML = `<span>👆 Tap page to flip (${currentSheetIndex} / ${totalSheets - 1})</span>`;
+          bookHint.innerHTML = `<span>👆 Tap or swipe page (${currentSheetIndex} / ${totalSheets - 1})</span>`;
         }
       } else {
         bookFinished = true;
@@ -2001,7 +1878,6 @@ Here's to you — today and always! 🎂✨`;
       }
     }
 
-    // Tap OR swipe the book to turn pages
     let touchStartX = null;
     let lastSwipeAt = 0;
     const bookViewport = document.querySelector('.book-viewport');
@@ -2023,7 +1899,7 @@ Here's to you — today and always! 🎂✨`;
     });
 
     /* ========================================================================
-       STAGE 4: GRAND HEART PHOTO COLLAGE + LETTER
+       STAGE 4: GRAND HEART PHOTO COLLAGE + GALLERY + LETTER
        ======================================================================== */
     const heartCollageBox = document.getElementById('heartCollageBox');
     const heartCaption = document.getElementById('heartCaption');
@@ -2042,16 +1918,15 @@ Here's to you — today and always! 🎂✨`;
       paras.forEach((t, i) => {
         const p = document.createElement('p');
         p.textContent = t.trim();
-        p.style.animationDelay = `${0.2 + i * 0.45}s`;
+        p.style.animationDelay = `${0.2 + i * 0.4}s`;
         letterBody.appendChild(p);
       });
       letterSign.classList.remove('reveal');
       void letterSign.offsetWidth;
-      letterSign.style.animationDelay = `${0.2 + paras.length * 0.45}s`;
+      letterSign.style.animationDelay = `${0.2 + paras.length * 0.4}s`;
       letterSign.classList.add('reveal');
     }
 
-    // Photo gallery with arrows + swipe
     let galleryIndex = 0;
     function showGalleryItem(i) {
       galleryIndex = (i + HER_MEMORIES.length) % HER_MEMORIES.length;
@@ -2151,14 +2026,12 @@ Here's to you — today and always! 🎂✨`;
     ];
 
     function launchHeartCollageStage() {
-      document.body.classList.add('night');
-      isNight = true;
       stageHeart.classList.add('active');
       heartCaption.classList.remove('show');
       heartCollageBox.querySelectorAll('.heart-tile').forEach(el => el.remove());
 
-      const radiusX = Math.min(window.innerWidth * 0.36, 225);
-      const radiusY = Math.min(window.innerHeight * 0.27, 165);
+      const radiusX = Math.min(window.innerWidth * 0.36, 220);
+      const radiusY = Math.min(window.innerHeight * 0.25, 155);
 
       HEART_COORDS.forEach((pt, idx) => {
         const item = HER_MEMORIES[idx % HER_MEMORIES.length];
@@ -2167,9 +2040,11 @@ Here's to you — today and always! 🎂✨`;
         tile.style.zIndex = String(10 + idx);
 
         const tx = Math.round(pt.x * radiusX);
-        const ty = Math.round(pt.y * radiusY - 40);
+        const ty = Math.round(pt.y * radiusY - 48);
+        const rot = `${(idx % 2 === 0 ? 1 : -1) * 3}deg`;
         tile.style.setProperty('--tx', `${tx}px`);
         tile.style.setProperty('--ty', `${ty}px`);
+        tile.style.setProperty('--rot', rot);
 
         const img = document.createElement('img');
         img.src = item.src;
@@ -2184,8 +2059,6 @@ Here's to you — today and always! 🎂✨`;
 
         heartCollageBox.appendChild(tile);
 
-        const rot = `${(idx % 2 === 0 ? 1 : -1) * 3}deg`;
-        tile.style.setProperty('--rot', rot);
         sequenceTimeouts.push(setTimeout(() => {
           tile.classList.add('dealt');
           tile.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(1) rotate(${rot})`;
@@ -2199,8 +2072,8 @@ Here's to you — today and always! 🎂✨`;
       const finishTime = 90 + HEART_COORDS.length * 95 + 300;
       sequenceTimeouts.push(setTimeout(() => {
         heartCaption.classList.add('show');
-        burstConfetti(window.innerWidth / 2, window.innerHeight * 0.42, 160);
-        rainConfetti(110);
+        burstConfetti(window.innerWidth / 2, window.innerHeight * 0.42, 140);
+        rainConfetti(90);
         releaseBalloons(10);
         startFireworks();
       }, finishTime));
@@ -2226,15 +2099,13 @@ Here's to you — today and always! 🎂✨`;
       letterModal.classList.remove('open');
       heartCaption.classList.remove('show');
       bookHint.style.opacity = '1';
-      document.body.classList.remove('night');
-      isNight = false;
       stopFireworks();
 
       starCanvas.classList.remove('visible');
       matrixCanvas.classList.remove('dimmed');
       morphActive = true;
 
-      // Build book pages ahead of time so stage 3 opens with zero lag
+      // Build book pages ahead of time while countdown runs so stage 3 opens with zero lag
       buildBookPages();
 
       const stepDuration = 1300;
@@ -2244,7 +2115,7 @@ Here's to you — today and always! 🎂✨`;
           morphToWord(word);
           if (word === '❤') {
             sequenceTimeouts.push(setTimeout(() => {
-              burstConfetti(window.innerWidth / 2, window.innerHeight / 2, 150);
+              burstConfetti(window.innerWidth / 2, window.innerHeight / 2, 120);
             }, 350));
           }
         }, index * stepDuration));
@@ -2261,13 +2132,13 @@ Here's to you — today and always! 🎂✨`;
         morphActive = false;
         pCtx.clearRect(0, 0, particleCanvas.width, particleCanvas.height);
         stageBear.classList.add('active');
-        releaseBalloons(14);
+        releaseBalloons(12);
       }, bearStartTime));
 
       sequenceTimeouts.push(setTimeout(() => {
         stageBear.classList.remove('active');
         stageBook.classList.add('active');
-      }, bearStartTime + 3600));
+      }, bearStartTime + 3200));
     }
 
     document.getElementById('replayShowBtn').addEventListener('click', (e) => {
@@ -2276,7 +2147,7 @@ Here's to you — today and always! 🎂✨`;
     });
 
     /* ========================================================================
-       ALWAYS-ON MUSIC BOX (MELODY + SOFT BASS + ECHO)
+       ALWAYS-ON MUSIC BOX (HAPPY BIRTHDAY + SOFT BASS + ECHO + SFX)
        ======================================================================== */
     let audioCtx = null;
     let masterGain = null;
@@ -2298,7 +2169,6 @@ Here's to you — today and always! 🎂✨`;
       ['Bb4', 0.38], ['Bb4', 0.28], ['A4', 0.58], ['F4', 0.58], ['G4', 0.58], ['F4', 1.25]
     ];
 
-    // Soft bass chord roots under the melody (index -> note)
     const BASS = { 2: 'F3', 5: 'C3', 8: 'C3', 11: 'F3', 14: 'F3', 17: 'Bb2', 21: 'F3', 23: 'C3', 24: 'F3' };
 
     function setupAudioGraph() {
@@ -2309,9 +2179,9 @@ Here's to you — today and always! 🎂✨`;
       const delay = audioCtx.createDelay(1.0);
       delay.delayTime.value = 0.32;
       const feedback = audioCtx.createGain();
-      feedback.gain.value = 0.28;
+      feedback.gain.value = 0.26;
       const wet = audioCtx.createGain();
-      wet.gain.value = 0.3;
+      wet.gain.value = 0.28;
       delay.connect(feedback);
       feedback.connect(delay);
       delay.connect(wet);
@@ -2337,8 +2207,8 @@ Here's to you — today and always! 🎂✨`;
     }
 
     function playNote(freq, dur) {
-      playTone(freq, dur, 0.13, 'sine', true);           // main bell tone
-      playTone(freq * 2, dur * 0.7, 0.035, 'triangle', true); // sparkle overtone
+      playTone(freq, dur, 0.13, 'sine', true);
+      playTone(freq * 2, dur * 0.7, 0.035, 'triangle', true);
     }
 
     let noteIdx = 0;
@@ -2352,7 +2222,7 @@ Here's to you — today and always! 🎂✨`;
       if (BASS[noteIdx]) playTone(NOTES[BASS[noteIdx]], 1.1, 0.08, 'sine', false);
 
       noteIdx = (noteIdx + 1) % MELODY.length;
-      const pause = noteIdx === 0 ? 900 : 0; // short breath before the song repeats
+      const pause = noteIdx === 0 ? 850 : 0;
       melodyTimer = setTimeout(loopMelody, d * 1000 + pause);
     }
 
@@ -2364,7 +2234,6 @@ Here's to you — today and always! 🎂✨`;
       }
     }
 
-    // Soft sound effects (page whoosh + firework pop) built from filtered noise
     let noiseBuffer = null;
     function getNoiseBuffer() {
       if (!noiseBuffer) {
@@ -2424,7 +2293,6 @@ Here's to you — today and always! 🎂✨`;
       } catch (_) {}
     }
 
-    // Keep audio alive on any later gesture or when she returns to the tab
     ['pointerdown', 'touchstart', 'touchend', 'click', 'keydown'].forEach(evt => {
       window.addEventListener(evt, () => ensureAudioRunning(), { passive: true });
     });
@@ -2441,7 +2309,7 @@ Here's to you — today and always! 🎂✨`;
       if (surpriseStarted) return;
       surpriseStarted = true;
 
-      // Music starts instantly inside the tap gesture
+      // Start music immediately inside the user tap gesture
       ensureAudioRunning();
 
       giftBox.classList.add('open');
@@ -2451,7 +2319,7 @@ Here's to you — today and always! 🎂✨`;
         stageStart.classList.remove('active');
         stageStart.style.pointerEvents = 'none';
         runFullSurpriseSequence();
-      }, 500);
+      }, 480);
     }
 
     stageStart.addEventListener('click', (e) => {
